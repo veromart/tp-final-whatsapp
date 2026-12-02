@@ -1,0 +1,12 @@
+/* ===== Lista de contactos ===== */
+.contactos {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.contactos-vacio {
+  padding: 24px 16px;
+  color: var(--texto-suave);
+  text-align: center;
+}

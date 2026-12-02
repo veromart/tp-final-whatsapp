@@ -1,0 +1,50 @@
+/* ===== Pantalla de perfil del contacto ===== */
+.perfil {
+  max-width: 700px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--blanco);
+}
+
+.perfil-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 16px;
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.perfil-header h1 {
+  font-size: 20px;
+}
+
+.perfil-volver {
+  color: var(--blanco);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.perfil-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.perfil-tarjeta h3 {
+  margin-top: 16px;
+  font-size: 16px;
+  color: var(--verde-oscuro);
+}
+
+.perfil-conexion {
+  color: var(--texto-suave);
+}
+
+.perfil-estado {
+  font-style: italic;
+}

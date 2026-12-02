@@ -1,0 +1,44 @@
+/* ===== Cabecera del chat ===== */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background-color: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+}
+
+/* Boton para volver a la lista (solo en celular) */
+.chat-volver {
+  padding: 8px 4px;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chat-contacto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.chat-nombre {
+  display: block;
+  font-weight: bold;
+}
+
+.chat-conexion {
+  display: block;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* Tablet y compu: la lista ya se ve al lado, no hace falta "volver" */
+@media (min-width: 768px) {
+  .chat-volver {
+    display: none;
+  }
+}

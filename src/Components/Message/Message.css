@@ -1,0 +1,43 @@
+/* ===== Burbuja de un mensaje ===== */
+/* Burbuja del otro: a la izquierda y blanca */
+.burbuja {
+  align-self: flex-start;
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--blanco);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  overflow-wrap: anywhere;
+}
+
+/* Mi burbuja: a la derecha y verde clarito */
+.burbuja-yo {
+  align-self: flex-end;
+  background-color: var(--burbuja-yo);
+}
+
+.burbuja-datos {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  text-align: right;
+  color: var(--texto-suave);
+}
+
+/* Tildes: uno = enviado, dos grises = recibido, dos azules = visto */
+.tilde {
+  margin-left: 2px;
+  font-weight: bold;
+  letter-spacing: -3px;
+}
+
+.tilde-visto {
+  color: #0b6fa4;
+}
+
+/* Tablet y compu: las burbujas pueden ser un poco mas anchas */
+@media (min-width: 768px) {
+  .burbuja {
+    max-width: 65%;
+  }
+}

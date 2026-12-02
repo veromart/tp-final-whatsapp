@@ -1,0 +1,10 @@
+/* Zona de mensajes: si hay muchos, se hace scroll solo aca */
+.chat-mensajes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  overflow-y: auto;
+  background-color: var(--fondo-chat);
+}

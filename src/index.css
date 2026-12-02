@@ -1,0 +1,212 @@
+/* ===== Normalizacion (clase 28) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Colores en variables (asi se cambian en un solo lugar) ===== */
+:root {
+  --verde: #008069;
+  --verde-oscuro: #005c4b;
+  --fondo: #f0f2f5;
+  --fondo-chat: #efeae2;
+  --burbuja-yo: #d9fdd3;
+  --blanco: #ffffff;
+  --texto: #111b21;
+  --texto-suave: #54656f;
+  --borde: #d1d7db;
+  --error: #b3261e;
+}
+
+body {
+  font-family: sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--texto);
+  background-color: var(--fondo);
+}
+
+a {
+  color: var(--verde-oscuro);
+}
+
+input,
+button {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Borde bien visible cuando se navega con el teclado (accesibilidad) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Texto que no se ve pero que lee el lector de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Avatar con la inicial del contacto ===== */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #dfe5e7;
+  color: var(--texto);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.avatar-grande {
+  width: 120px;
+  height: 120px;
+  font-size: 48px;
+}
+
+/* ===== Estructura de dos columnas (lista + chat) ===== */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+  background-color: var(--blanco);
+}
+
+/* En celular la lista ocupa todo el ancho y el alto que queda */
+.layout-lista {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* En celular, dentro del chat no se ve la lista ni el cartel vacio */
+.layout-lista-detalle,
+.layout-vacio {
+  display: none;
+}
+
+/* ===== Paginas simples (login, registro, 404) ===== */
+.pagina {
+  min-height: 100vh;
+}
+
+.pantalla-centrada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.tarjeta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  margin: 24px 16px;
+  padding: 24px;
+  border-radius: 8px;
+  background-color: var(--blanco);
+}
+
+.tarjeta-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta-form input {
+  padding: 10px 12px;
+  border: 1px solid var(--texto-suave);
+  border-radius: 6px;
+}
+
+.tarjeta-form button {
+  margin-top: 8px;
+  min-height: 44px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.tarjeta-form button:hover {
+  background-color: var(--verde-oscuro);
+}
+
+.aviso-error {
+  color: var(--error);
+  font-weight: bold;
+}
+
+.aviso-ok {
+  color: var(--verde-oscuro);
+  font-weight: bold;
+}
+
+/* ===== Tablet y compu: lista a la izquierda y chat a la derecha ===== */
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+  }
+
+  .layout-lista {
+    flex: none;
+    width: 35%;
+    min-width: 300px;
+    max-width: 420px;
+    border-right: 1px solid var(--borde);
+  }
+
+  .layout-lista-detalle {
+    display: block;
+  }
+
+  .layout-vacio {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    background-color: var(--fondo);
+    color: var(--texto-suave);
+    text-align: center;
+  }
+
+  .tarjeta-form {
+    margin: 48px auto;
+  }
+}
+
+/* ===== Pantallas muy grandes: la app no se estira de mas ===== */
+@media (min-width: 1600px) {
+  body {
+    padding: 20px 0;
+  }
+
+  .layout {
+    height: calc(100vh - 40px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}

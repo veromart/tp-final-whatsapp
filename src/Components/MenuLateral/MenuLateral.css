@@ -1,0 +1,59 @@
+/* ===== Barra de iconos ===== */
+
+/* Celular: barra abajo, con los iconos uno al lado del otro */
+.menu {
+  display: flex;
+  justify-content: space-around;
+  order: 2;
+  padding: 6px 0;
+  border-top: 1px solid var(--borde);
+  background-color: var(--fondo);
+}
+
+/* En el chat, en celular, no se ve (se ve solo la conversacion) */
+.menu-oculto-celular {
+  display: none;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.menu-item:hover {
+  background-color: #e2e5e7;
+  color: var(--texto);
+}
+
+.menu-icono {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Tablet y compu: barra vertical a la izquierda */
+@media (min-width: 768px) {
+  .menu,
+  .menu-oculto-celular {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    order: 0;
+    padding: 12px 4px;
+    border-top: none;
+    border-right: 1px solid var(--borde);
+  }
+}

@@ -1,0 +1,30 @@
+/* Formulario para mandar mensajes */
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--fondo);
+}
+
+.chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: var(--blanco);
+}
+
+.chat-form button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.chat-form button:hover {
+  background-color: var(--verde-oscuro);
+}

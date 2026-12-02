@@ -1,0 +1,51 @@
+/* ===== Columna de la lista de chats ===== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--blanco);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.sidebar-titulo {
+  font-size: 20px;
+}
+
+.sidebar-logo {
+  width: 32px;
+  height: 32px;
+}
+
+/* Buscador de chats */
+.sidebar-buscador {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e9edef;
+}
+
+.sidebar-buscador input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background-color: var(--fondo);
+}
+
+/* Globito con el total de mensajes sin leer */
+.sidebar-no-leidos {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: var(--blanco);
+  color: var(--verde-oscuro);
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
