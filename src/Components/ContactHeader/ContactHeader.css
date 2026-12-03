@@ -1,4 +1,3 @@
-/* ===== Cabecera del chat ===== */
 .chat-header {
   display: flex;
   align-items: center;
@@ -8,7 +7,6 @@
   border-bottom: 1px solid var(--borde);
 }
 
-/* Boton para volver a la lista (solo en celular) */
 .chat-volver {
   padding: 8px 4px;
   font-weight: bold;
@@ -36,7 +34,6 @@
   color: var(--texto-suave);
 }
 
-/* Tablet y compu: la lista ya se ve al lado, no hace falta "volver" */
 @media (min-width: 768px) {
   .chat-volver {
     display: none;

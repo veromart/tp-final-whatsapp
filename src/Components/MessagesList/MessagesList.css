@@ -1,4 +1,3 @@
-/* Zona de mensajes: si hay muchos, se hace scroll solo aca */
 .chat-mensajes {
   display: flex;
   flex: 1;

@@ -1,7 +1,6 @@
 import React from 'react'
 import whatsappLogo from '../../assets/whatsapp-logo.svg'
 
-/* Cartel de la derecha cuando todavia no se eligio ningun chat (solo se ve en tablet y compu) */
 export default function NotContactSelected() {
   return (
     <section className='layout-vacio'>

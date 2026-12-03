@@ -13,8 +13,4 @@ createRoot(document.getElementById('root')).render(
   </BrowserRouter>
 )
 
-/* 
-ContactContextProvider tiene un alcance global en toda el App,
-tanto en el App como en sus hijos
-*/
 

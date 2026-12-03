@@ -3,15 +3,11 @@ import { Link } from 'react-router'
 import Navbar from '../Components/Navbar/Navbar'
 
 export function LoginScreen() {
-    //Guardamos los datos del formulario cuando se envia (formulario no controlado, clase 24)
     const [formState, setFormState] = useState(null)
 
-    /* Toda funcion asociada a un evento recibe por parametro a event */
     function manejarInicioSesion(event) {
-        //Que no se recargue la pagina
         event.preventDefault()
 
-        //event.target es el formulario que se envio
         const form = event.target
         const form_values = {
             email: form.email.value,

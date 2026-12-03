@@ -1,4 +1,3 @@
-/* ===== Columna de la lista de chats ===== */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -24,7 +23,6 @@
   height: 32px;
 }
 
-/* Buscador de chats */
 .sidebar-buscador {
   padding: 8px 12px;
   border-bottom: 1px solid #e9edef;
@@ -38,7 +36,6 @@
   background-color: var(--fondo);
 }
 
-/* Globito con el total de mensajes sin leer */
 .sidebar-no-leidos {
   margin-left: auto;
   padding: 4px 10px;

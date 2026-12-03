@@ -3,12 +3,9 @@ import { Link } from 'react-router'
 import Navbar from '../Components/Navbar/Navbar'
 
 export default function RegisterScreen() {
-    //Guardamos los datos del formulario cuando se envia (formulario no controlado, clase 24)
     const [formState, setFormState] = useState(null)
 
-    /* Toda funcion asociada a un evento recibe por parametro a event */
     function manejarRegistro(event) {
-        //Que no se recargue la pagina
         event.preventDefault()
 
         const form = event.target

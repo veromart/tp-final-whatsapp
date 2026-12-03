@@ -1,11 +1,9 @@
-/* ===== Normalizacion (clase 28) ===== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* ===== Colores en variables (asi se cambian en un solo lugar) ===== */
 :root {
   --verde: #008069;
   --verde-oscuro: #005c4b;
@@ -40,7 +38,6 @@ button {
   cursor: pointer;
 }
 
-/* Borde bien visible cuando se navega con el teclado (accesibilidad) */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
@@ -48,7 +45,6 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* Texto que no se ve pero que lee el lector de pantalla */
 .solo-lector {
   position: absolute;
   width: 1px;
@@ -58,7 +54,6 @@ input:focus-visible {
   white-space: nowrap;
 }
 
-/* ===== Avatar con la inicial del contacto ===== */
 .avatar {
   display: flex;
   align-items: center;
@@ -79,7 +74,6 @@ input:focus-visible {
   font-size: 48px;
 }
 
-/* ===== Estructura de dos columnas (lista + chat) ===== */
 .layout {
   display: flex;
   flex-direction: column;
@@ -89,20 +83,17 @@ input:focus-visible {
   background-color: var(--blanco);
 }
 
-/* En celular la lista ocupa todo el ancho y el alto que queda */
 .layout-lista {
   flex: 1;
   min-height: 0;
   width: 100%;
 }
 
-/* En celular, dentro del chat no se ve la lista ni el cartel vacio */
 .layout-lista-detalle,
 .layout-vacio {
   display: none;
 }
 
-/* ===== Paginas simples (login, registro, 404) ===== */
 .pagina {
   min-height: 100vh;
 }
@@ -163,7 +154,6 @@ input:focus-visible {
   font-weight: bold;
 }
 
-/* ===== Tablet y compu: lista a la izquierda y chat a la derecha ===== */
 @media (min-width: 768px) {
   .layout {
     flex-direction: row;
@@ -199,7 +189,6 @@ input:focus-visible {
   }
 }
 
-/* ===== Pantallas muy grandes: la app no se estira de mas ===== */
 @media (min-width: 1600px) {
   body {
     padding: 20px 0;

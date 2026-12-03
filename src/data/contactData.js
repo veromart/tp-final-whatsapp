@@ -166,8 +166,3 @@ export const initialContactState = [
         ]
     }
 ]
-
-/*
-Todo archivo JS podria ser JSX
-TODO ARCHIVO JSX NO SIEMPRE ES COMPATIBLE CON JS
-*/

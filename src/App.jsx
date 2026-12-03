@@ -30,7 +30,6 @@ export default function App() {
         element={<RegisterScreen />}
       />
 
-      {/* Ruta padre: el contexto de detalle lee el :contact_id y busca el contacto */}
       <Route element={<ContactDetailContextProvider />}>
 
         <Route

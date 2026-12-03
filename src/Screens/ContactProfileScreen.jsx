@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 import { ContactDetailContext } from '../Context/ContactDetailContext'
 import './ContactProfileScreen.css'
 
-/* Pantalla con los datos del contacto (ruta /contact/:contact_id/profile) */
 export default function ContactProfileScreen() {
   const contactDetailContextValues = useContext(ContactDetailContext)
   const contact = contactDetailContextValues.contact_selected

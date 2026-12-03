@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 import { ContactDetailContext } from '../../Context/ContactDetailContext'
 import './ContactHeader.css'
 
-/* Cabecera del chat ("Perfil" en la planificacion): foto, nombre y ultima conexion */
 export default function ContactHeader() {
   const contactDetailContextValues = useContext(ContactDetailContext)
   const contact = contactDetailContextValues.contact_selected

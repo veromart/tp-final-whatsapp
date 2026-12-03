@@ -8,12 +8,10 @@ import MessagesList from '../Components/MessagesList/MessagesList'
 import NewMessageForm from '../Components/NewMessageForm/NewMessageForm'
 import './ContactDetailScreen.css'
 
-/* Pantalla del chat: junta los componentes de la planificacion */
 export default function ContactDetailScreen() {
   const contactDetailContextValues = useContext(ContactDetailContext)
   const contact = contactDetailContextValues.contact_selected
 
-  //Si el id de la URL no existe (ej: /contact/99)
   if (contact === null) {
     return (
       <div className='pantalla-centrada'>

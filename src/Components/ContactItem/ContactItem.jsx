@@ -3,8 +3,6 @@ import { Link } from 'react-router'
 import './ContactItem.css'
 
 /*
-Tarjeta de UN contacto de la lista.
-Recibe por props el contacto a mostrar: <ContactItem contact={contact} />
 */
 export default function ContactItem(props) {
     const contact = props.contact
