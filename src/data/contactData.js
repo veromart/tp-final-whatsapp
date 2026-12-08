@@ -91,7 +91,7 @@ export const initialContactState = [
     },
     {
         nombre: 'Martin',
-        mensajes_no_leidos: 0,
+        mensajes_no_leidos: 1,
         id: 4,
         ultima_conexion: 'Ayer 22:15',
         estado: 'En el gimnasio',
@@ -107,8 +107,15 @@ export const initialContactState = [
                 id: 2,
                 autor: 'YO',
                 contenido: "Si, contá conmigo",
-                estado: "RECIBIDO",
+                estado: "VISTO",
                 fecha: "Ayer a las 22:10"
+            },
+            {
+                id: 3,
+                autor: 'Martin',
+                contenido: "Genial! Te paso a buscar a las 15",
+                estado: "VISTO",
+                fecha: "Hoy a las 10:20"
             }
         ]
     },
@@ -144,7 +151,7 @@ export const initialContactState = [
     },
     {
         nombre: 'Familia',
-        mensajes_no_leidos: 0,
+        mensajes_no_leidos: 2,
         id: 6,
         ultima_conexion: 'Hoy 13:40',
         estado: 'Grupo familiar',
@@ -160,8 +167,22 @@ export const initialContactState = [
                 id: 2,
                 autor: 'YO',
                 contenido: "Llevo el postre",
-                estado: "ENVIADO",
+                estado: "VISTO",
                 fecha: "Hoy a las 13:40"
+            },
+            {
+                id: 3,
+                autor: 'Familia',
+                contenido: "Buenisimo! Traé helado",
+                estado: "VISTO",
+                fecha: "Hoy a las 14:00"
+            },
+            {
+                id: 4,
+                autor: 'Familia',
+                contenido: "Y no llegues tarde 😅",
+                estado: "VISTO",
+                fecha: "Hoy a las 14:05"
             }
         ]
     }

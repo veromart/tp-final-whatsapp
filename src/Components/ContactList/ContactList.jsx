@@ -5,12 +5,8 @@ import './ContactList.css'
 
 export default function ContactList(props) {
 
-
-    En este caso result es igual a providerValues en ContactContext
     const result = useContext(ContactContext)
-
     const contacts = result.contacts
-
 
     if (contacts.length === 0) {
         return <span>No hay contactos agregados</span>

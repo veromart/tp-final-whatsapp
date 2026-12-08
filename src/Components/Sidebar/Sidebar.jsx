@@ -30,6 +30,11 @@ export default function Sidebar() {
           </span>
         }
       </header>
+      {
+        result.usuario !== ''
+        &&
+        <p className='sidebar-saludo'>Hola, {result.usuario}</p>
+      }
 
       <div className='sidebar-buscador'>
         <label htmlFor='busqueda' className='solo-lector'>Buscar contactos por nombre</label>

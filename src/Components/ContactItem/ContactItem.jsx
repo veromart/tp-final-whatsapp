@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { Link } from 'react-router'
+import { ContactContext } from '../../Context/ContactContext'
 import './ContactItem.css'
 
 /*
@@ -7,10 +8,15 @@ import './ContactItem.css'
 export default function ContactItem(props) {
     const contact = props.contact
     const ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
+    const contactContextValues = useContext(ContactContext)
+
+    function manejarClickContacto() {
+        contactContextValues.markAsRead(contact.id)
+    }
 
     return (
         <li>
-            <Link to={'/contact/' + contact.id} className='contacto'>
+            <Link to={'/contact/' + contact.id} className='contacto' onClick={manejarClickContacto}>
                 <span className='avatar' aria-hidden='true'>{contact.nombre[0]}</span>
                 <span className='contacto-info'>
                     <span className='contacto-fila'>
