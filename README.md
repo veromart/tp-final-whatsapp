@@ -1,49 +1,35 @@
-# WhatsApp Web – Trabajo Práctico Final (UTN Programador Web Inicial)
+WhatsApp Web - Trabajo Práctico Final
 
-Clon simple de WhatsApp Web hecho con **React + Vite**.
+Elegí seguir con el clon de WhatsApp Web que veníamos armando en clase y le fui agregando cosas. Está hecho con React y Vite.
 
-## Qué hace
+Qué hace la app
 
-- **Lista de chats** (`/` y `/home`): muestra cada contacto con su inicial, su última conexión, su último mensaje y un globito con los mensajes sin leer. Tiene un **buscador** que filtra los chats por nombre mientras escribís.
-- **Chat** (`/contact/:contact_id`): muestra la conversación con el contacto elegido, con tildes de enviado, recibido y visto, y un **formulario** para mandar mensajes nuevos.
-- **Perfil** (`/contact/:contact_id/profile`): muestra los datos del contacto (nombre, estado, última conexión y cantidad de mensajes).
-- **Iniciar sesión** (`/login`) y **Registro** (`/register`): formularios de ejemplo que muestran un mensaje al enviarse.
-- **404** para cualquier dirección que no existe.
+En la pantalla principal está la lista de chats. Cada contacto muestra su inicial, la hora de su última conexión, el último mensaje y un globito verde con los mensajes sin leer. Arriba está el total de mensajes sin leer y un buscador para filtrar los chats por nombre. Cuando abro un chat, el globito de ese contacto desaparece y el total de arriba baja.
 
-## Qué usé (temas de la cursada)
+Al tocar un contacto se abre la conversación en /contact/ y el número del contacto. Ahí se ven los mensajes con las tildes de enviado, recibido y visto, y abajo hay un formulario para mandar mensajes nuevos. Tocando el nombre del contacto se abre su perfil.
 
-| Tema | Dónde está |
-|---|---|
-| Componentes y props | `Components/` y `Screens/` |
-| Estado con `useState` | `ContactContext.jsx`, `LoginScreen.jsx`, `RegisterScreen.jsx` |
-| Contextos (`createContext`, `Provider`, `useContext`) | `ContactContext.jsx` (lista de contactos) y `ContactDetailContext.jsx` (contacto elegido) |
-| React Router (`Routes`, `Route`, `Link`, `Outlet`) | `main.jsx`, `App.jsx`, `ContactList.jsx` |
-| Parámetros de búsqueda (`useParams`) | `ContactDetailContext.jsx` lee el `:contact_id` de la URL |
-| Formulario controlado (`value` + `onChange`) | Buscador de `Sidebar.jsx` |
-| Formularios (`onSubmit`, `event.preventDefault()`, `event.target`) | `ContactDetailScreen.jsx`, `LoginScreen.jsx`, `RegisterScreen.jsx` |
-| Inmutabilidad (clonar con `...` antes de cambiar el estado) | `addNewMessage` en `ContactContext.jsx` |
-| Estilos con `className`, un `.css` por componente y media queries | `index.css` y los `.css` de cada componente |
-| Despliegue en Vercel con `vercel.json` | raíz del proyecto |
+Desde el menú de la izquierda se puede ir a Nuevo contacto. Ahí escribo un nombre y, si no existe, se agrega a la lista y se abre directo su chat para escribirle. Si el nombre ya existe, me avisa y no lo repite.
 
-## Diseño
+También hay una pantalla de Registro y otra de Iniciar sesión, que piden usuario y contraseña. Cuando me registro, la lista de chats me saluda con mi nombre. Si entro a una dirección que no existe, aparece la página 404.
+Qué usé de la cursada
 
-- **Responsive de 320 px a 2000 px**: en el celular se ve una pantalla por vez (la lista o el chat). Desde 768 px, la lista queda a la izquierda y el chat a la derecha. En pantallas de más de 1600 px, la app queda centrada para que no se estire de más.
-- **Accesible**: fondos claros con texto oscuro, colores con buen contraste, etiquetas (`label`) en todos los campos, botones de 44 px de alto como mínimo y un borde visible al navegar con el teclado.
-- Los colores están guardados en variables de CSS, en `index.css`.
+Usé componentes y props, y separé las pantallas en la carpeta Screens. Para el estado usé useState, por ejemplo para la lista de contactos, el buscador y los formularios. Hice dos contextos: uno general con la lista de contactos y sus funciones, y otro para el contacto elegido, que lee el número de la dirección con useParams.
 
-## Cómo correrlo
+Las rutas las hice con React Router, usando Routes, Route, Link y Outlet, y Navigate para que al agregar un contacto se abra su chat. Los formularios usan onSubmit, preventDefault y event.target, y los avisos se muestran con renderizado condicional.
 
-```
-npm install
-npm run dev
-```
+Para cambiar el estado sin modificarlo directo, primero copio la lista y el contacto, y después llamo a setContacts. Los contactos y los mensajes nuevos se guardan en localStorage, así no se pierden al recargar la página.
 
-## Dificultades
+Los estilos están en un archivo css por componente, con media queries para que se vea bien de 320 a 2000 píxeles. Lo subí a Vercel con el archivo vercel.json para que no dé error 404 al recargar una ruta.
 
-- Entender cómo se conectan las rutas con el contexto: la ruta padre envuelve las pantallas de detalle, el contexto lee el número de la URL con `useParams` y busca al contacto.
-- El `id` que llega de la URL es texto (`'1'`) y el de los datos es número (`1`): hay que pasarlos a número con `Number()` para compararlos con `===`.
-- Agregar un mensaje sin modificar el estado directamente: hay que clonar la lista, el contacto y sus mensajes.
 
-## Limitaciones
+Dificultades
 
-Los datos viven en la memoria del navegador: si recargás la página, los mensajes nuevos se pierden. Guardarlos de verdad requiere un backend.
+Lo que más me costó fue entender cómo se conectan las rutas con el contexto, y cómo el contexto del detalle lee el número de la dirección para buscar al contacto.
+
+Otra cosa difícil fue agregar mensajes y contactos sin tocar el estado directamente, porque hay que copiar todo antes de cambiarlo.
+
+Por último, tuve que entender la diferencia entre el código y los datos. El código está en GitHub, pero los contactos y mensajes que agrego quedan guardados solo en el navegador donde los cargué. También pensé cómo ordenar el menú: el registro es para la dueña de la app y los contactos se agregan aparte.
+
+Limitaciones
+
+Los datos se guardan en el navegador, así que no se ven desde otra computadora ni desde otro navegador. La contraseña tampoco se controla. Para eso haría falta un backend con base de datos, que todavía no vimos.
