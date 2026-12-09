@@ -1,14 +1,9 @@
 import React from 'react'
 import './Message.css'
 
-/*
-Burbuja de UN mensaje.
-Recibe por props el mensaje a mostrar: <Message mensaje={mensaje} />
-*/
 export default function Message(props) {
   const mensaje = props.mensaje
 
-  //Mis mensajes van a la derecha y en verde, con sus tildes
   let clase_burbuja = 'burbuja'
   let tilde = ''
   let clase_tilde = 'tilde'

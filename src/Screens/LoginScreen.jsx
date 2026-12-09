@@ -17,7 +17,6 @@ export function LoginScreen() {
         }
         setFormState(form_values)
 
-        // Si el usuario está bien escrito, lo guardamos en el contexto
         if (form_values.name.length >= 3) {
             contactContextValues.guardarUsuario(form_values.name)
         }

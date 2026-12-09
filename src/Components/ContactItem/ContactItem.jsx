@@ -3,11 +3,12 @@ import { Link } from 'react-router'
 import { ContactContext } from '../../Context/ContactContext'
 import './ContactItem.css'
 
-/*
-*/
 export default function ContactItem(props) {
     const contact = props.contact
-    const ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
+    let ultimo_mensaje = 'Todavía no hay mensajes'
+    if (contact.mensajes.length > 0) {
+        ultimo_mensaje = contact.mensajes[contact.mensajes.length - 1].contenido
+    }
     const contactContextValues = useContext(ContactContext)
 
     function manejarClickContacto() {
@@ -25,7 +26,6 @@ export default function ContactItem(props) {
                     </span>
                     <span className='contacto-fila'>
                         <span className='contacto-ultimo'>{ultimo_mensaje}</span>
-                        {/* Globito verde: solo si hay mensajes sin leer (como en la clase 22) */}
                         {
                             contact.mensajes_no_leidos > 0
                             &&

@@ -25,7 +25,6 @@ export default function ContactDetailScreen() {
     <div className='layout'>
       <MenuLateral ocultarEnCelular={true} />
 
-      {/* En celular la lista se esconde y se ve solo el chat */}
       <div className='layout-lista layout-lista-detalle'>
         <Sidebar />
       </div>

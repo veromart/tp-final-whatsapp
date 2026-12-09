@@ -17,10 +17,8 @@ export default function RegisterScreen() {
         }
         setFormState(form_values)
 
-        // Si el usuario está bien escrito, lo guardamos en el contexto
         if (form_values.name !== '') {
             contactContextValues.guardarUsuario(form_values.name)
-            contactContextValues.addNewContact(form_values.name)
         }
     }
 

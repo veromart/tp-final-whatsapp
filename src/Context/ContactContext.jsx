@@ -1,11 +1,8 @@
 import { createContext, useState } from "react"
 import { initialContactState } from "../data/contactData"
 
-//Creamos el contexto
 export const ContactContext = createContext()
 
-// Si hay contactos guardados en localStorage, usamos esos.
-// Si no, arrancamos con los de contactData.js
 function obtenerContactosIniciales() {
     const contactosGuardados = localStorage.getItem('contacts')
     if (contactosGuardados !== null) {
@@ -14,16 +11,10 @@ function obtenerContactosIniciales() {
     return initialContactState
 }
 
-
-
 export function ContactContextProvider(props) {
-    console.log("Contexto de contactos general activado")
     const [contacts, setContacts] = useState(obtenerContactosIniciales())
-    // El usuario que se registró o inició sesión (empieza vacío)
     const [usuario, setUsuario] = useState('')
 
-
-    // Actualiza el estado Y lo guarda en localStorage (el "guardar partida")
     function actualizarContactos(nuevosContactos) {
         setContacts(nuevosContactos)
         localStorage.setItem('contacts', JSON.stringify(nuevosContactos))
@@ -64,7 +55,6 @@ export function ContactContextProvider(props) {
         actualizarContactos(clonedContacts)
     }
 
-    // Pone en 0 los mensajes sin leer del contacto que abrimos
     function markAsRead(contact_id) {
         const clonedContacts = []
 
@@ -82,35 +72,33 @@ export function ContactContextProvider(props) {
         actualizarContactos(clonedContacts)
     }
 
-    // Agrega a la lista a la persona que se registra
     function addNewContact(nombre) {
-        // Si ya hay un contacto con ese nombre, no lo repetimos
         for (const contact of contacts) {
             if (contact.nombre.toLowerCase() === nombre.toLowerCase()) {
-                return
+                return null
+            }
+        }
+
+        let mayor_id = 0
+        for (const contact of contacts) {
+            if (Number(contact.id) > mayor_id) {
+                mayor_id = Number(contact.id)
             }
         }
 
         const nuevoContacto = {
             nombre: nombre,
-            mensajes_no_leidos: 1,
-            id: contacts.length + 1,
+            mensajes_no_leidos: 0,
+            id: mayor_id + 1,
             ultima_conexion: 'Ahora',
             estado: 'Hola! Estoy usando WhatsApp',
-            mensajes: [
-                {
-                    id: 1,
-                    autor: nombre,
-                    contenido: 'Hola! Me acabo de registrar',
-                    estado: 'VISTO',
-                    fecha: 'Ahora'
-                }
-            ]
+            mensajes: []
         }
 
         const clonedContacts = [...contacts]
         clonedContacts.push(nuevoContacto)
         actualizarContactos(clonedContacts)
+        return nuevoContacto
     }
 
     function guardarUsuario(nombre) {
